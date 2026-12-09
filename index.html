@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FinTrack – Modern Expense Tracker & Financial Management</title>
+  <link rel="stylesheet" href="src/main/resources/static/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234F46E5'><path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-2h2v2zm0-4h-2V7h2v5z'/></svg>">
+</head>
+<body data-theme="light">
+
+  <!-- ========================================================== -->
+  <!-- AUTH SCREEN: LOGIN & CREATE ACCOUNT -->
+  <!-- ========================================================== -->
+  <div class="auth-wrapper" id="auth-wrapper">
+    <div class="auth-card">
+      <!-- Left Graphic Banner -->
+      <div class="auth-banner">
+        <div>
+          <div class="auth-banner-header">
+            <div class="auth-banner-logo">₹</div>
+            <div>
+              <div style="font-size:18px; font-weight:700;">FinTrack</div>
+              <div style="font-size:11px; opacity:0.8;">Smart Personal Finance</div>
+            </div>
+          </div>
+
+          <div class="auth-banner-body">
+            <h2 class="auth-banner-title">Take Control of Your Personal Finances</h2>
+            <p class="auth-banner-text">
+              Effortlessly track income and daily expenses, set category budgets, and analyze spending patterns with bank-grade precision.
+            </p>
+          </div>
+        </div>
+
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <span class="auth-feature-bullet"></span>
+            <span>Real-time Expense & Income Tracking</span>
+          </div>
+          <div class="auth-feature-item">
+            <span class="auth-feature-bullet"></span>
+            <span>Instant One-Click Undo for Mistaken Entries</span>
+          </div>
+          <div class="auth-feature-item">
+            <span class="auth-feature-bullet"></span>
+            <span>Intelligent Category Budget Forecasting</span>
+          </div>
+          <div class="auth-feature-item">
+            <span class="auth-feature-bullet"></span>
+            <span>Interactive Financial Analytics & Trends</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form Container -->
+      <div class="auth-form-container">
+        <!-- Auth Tabs Toggle -->
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active" id="tab-btn-login" onclick="App.switchAuthTab('login')">Sign In</button>
+          <button class="auth-tab-btn" id="tab-btn-register" onclick="App.switchAuthTab('register')">Create Account</button>
+        </div>
+
+        <!-- 1. LOGIN FORM -->
+        <div class="auth-form-section active" id="auth-section-login">
+          <h2 class="auth-title">Welcome Back</h2>
+          <p class="auth-subtitle">Sign in to access your personal financial dashboard.</p>
+
+          <form id="login-form">
+            <div class="form-group" style="margin-bottom:14px;">
+              <label>Email Address</label>
+              <input type="email" id="login-email" class="form-control" placeholder="name@example.com" value="mani@example.com" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom:14px;">
+              <label>Password</label>
+              <input type="password" id="login-password" class="form-control" placeholder="••••••••" value="password123" required>
+            </div>
+
+            <button type="submit" class="auth-btn-full">Sign In to Dashboard →</button>
+            <button type="button" class="auth-btn-demo" onclick="App.fillDemoLogin()">
+              <span>⚡</span> Autofill Demo Account (mani@example.com)
+            </button>
+          </form>
+
+          <div class="auth-switch-text">
+            Don't have an account? <span class="auth-switch-link" onclick="App.switchAuthTab('register')">Create one now</span>
+          </div>
+        </div>
+
+        <!-- 2. CREATE ACCOUNT FORM -->
+        <div class="auth-form-section" id="auth-section-register">
+          <h2 class="auth-title">Create Account</h2>
+          <p class="auth-subtitle">Get started with a clean, empty account ready for your own data.</p>
+
+          <form id="register-form">
+            <div class="form-group" style="margin-bottom:12px;">
+              <label>Full Name</label>
+              <input type="text" id="reg-name" class="form-control" placeholder="e.g. Mani Kumar" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom:12px;">
+              <label>Email Address</label>
+              <input type="email" id="reg-email" class="form-control" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom:12px;">
+              <label>Password</label>
+              <input type="password" id="reg-password" class="form-control" placeholder="Minimum 6 characters" required>
+            </div>
+
+            <div class="form-group" style="margin-bottom:14px;">
+              <label>Confirm Password</label>
+              <input type="password" id="reg-confirm" class="form-control" placeholder="Repeat password" required>
+            </div>
+
+            <button type="submit" class="auth-btn-full" style="background:#10b981;">Create My Account →</button>
+          </form>
+
+          <div class="auth-switch-text">
+            Already have an account? <span class="auth-switch-link" onclick="App.switchAuthTab('login')">Sign in here</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-layout" id="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">₹</div>
+        <div>
+          <div class="brand-title">FinTrack</div>
+          <span class="brand-badge">Pro Edition</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section-title">Main Menu</div>
+        <a class="nav-item active" data-tab="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          Dashboard
+        </a>
+        <a class="nav-item" data-tab="transactions">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          Transactions
+        </a>
+        <a class="nav-item" data-tab="add">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+          Add Transaction
+        </a>
+        <a class="nav-item" data-tab="budget">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+          Budget
+        </a>
+        <a class="nav-item" data-tab="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"></path></svg>
+          Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="user-avatar" id="sidebar-user-avatar">MK</div>
+          <div class="user-info">
+            <div class="user-name" id="sidebar-user-name">Mani Kumar</div>
+            <div class="user-role" id="sidebar-user-email">mani@example.com</div>
+          </div>
+          <button class="btn-action" style="padding:4px 8px; font-size:11px;" onclick="App.logout()" title="Logout">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Application Wrapper -->
+    <main class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-toggle" id="mobile-toggle-btn">☰</button>
+          <h1 class="page-title" id="current-page-title">Financial Dashboard</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="quick-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="topbar-search-input" placeholder="Quick search..." oninput="document.getElementById('tx-search-input').value = this.value; App.switchTab('transactions'); App.renderTransactionsTable();">
+          </div>
+
+          <!-- Undo Last Action -->
+          <button class="btn-undo" id="topbar-undo-btn" title="Undo last transaction operation">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"></path><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path></svg>
+            ↺ Undo
+          </button>
+
+          <button class="btn-icon" id="theme-toggle-btn" title="Toggle Light / Dark Mode">🌙</button>
+          <button class="btn-primary" onclick="App.switchTab('add')">+ Add Expense</button>
+          <button class="btn-action" onclick="App.logout()" title="Logout from account" style="font-size:12px; font-weight:600; color:var(--expense);">Sign Out</button>
+        </div>
+      </header>
+
+      <!-- Content Area -->
+      <div class="content-area">
+
+        <!-- ========================================================== -->
+        <!-- TAB 1: DASHBOARD -->
+        <!-- ========================================================== -->
+        <section class="tab-pane active" id="tab-dashboard">
+          <!-- KPI Stat Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card balance">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Balance</span>
+                <div class="kpi-icon">₹</div>
+              </div>
+              <div class="kpi-value" id="kpi-balance">₹0</div>
+              <div class="kpi-subtext">Savings Rate: <strong id="kpi-savings-rate">0%</strong></div>
+            </div>
+
+            <div class="kpi-card income">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Income</span>
+                <div class="kpi-icon">↑</div>
+              </div>
+              <div class="kpi-value" id="kpi-income">₹0</div>
+              <div class="kpi-subtext">Current month earnings</div>
+            </div>
+
+            <div class="kpi-card expense">
+              <div class="kpi-header">
+                <span class="kpi-title">Total Expenses</span>
+                <div class="kpi-icon">↓</div>
+              </div>
+              <div class="kpi-value" id="kpi-expense">₹0</div>
+              <div class="kpi-subtext">Current month spending</div>
+            </div>
+
+            <div class="kpi-card budget">
+              <div class="kpi-header">
+                <span class="kpi-title">Remaining Budget</span>
+                <div class="kpi-icon">🎯</div>
+              </div>
+              <div class="kpi-value" id="kpi-remaining-budget">₹0</div>
+              <div class="kpi-subtext">Across all active budgets</div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Monthly Income vs Expenses</h3>
+              </div>
+              <div class="chart-container">
+                <canvas id="monthly-bar-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Expenses by Category</h3>
+              </div>
+              <div class="chart-container">
+                <canvas id="category-doughnut-chart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Recent Transactions</h3>
+              <button class="btn-action" onclick="App.switchTab('transactions')">View All Records</button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Amount</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-transactions-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ========================================================== -->
+        <!-- TAB 2: TRANSACTIONS -->
+        <!-- ========================================================== -->
+        <section class="tab-pane" id="tab-transactions">
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">Transaction Records</h3>
+              <button class="btn-primary" onclick="App.switchTab('add')">+ Add Transaction</button>
+            </div>
+
+            <!-- Filters & Sorting Workflow (Phase 3 Integration) -->
+            <div class="filter-bar" style="margin-bottom: 12px; gap: 10px;">
+              <input type="text" id="tx-search-input" class="form-control" style="max-width: 240px;" placeholder="Search description...">
+              <select id="tx-type-filter" class="filter-select">
+                <option value="ALL">All Types</option>
+                <option value="EXPENSE">Expense Only</option>
+                <option value="INCOME">Income Only</option>
+              </select>
+              <select id="tx-cat-filter" class="filter-select">
+                <option value="ALL">All Categories</option>
+              </select>
+
+              <!-- Sorting Workflow Controls -->
+              <div style="display:flex; align-items:center; gap:6px; margin-left:auto; flex-wrap:wrap;">
+                <span style="font-size:12px; font-weight:600; color:var(--text-muted);">Sort By:</span>
+                <select id="tx-sort-by" class="filter-select">
+                  <option value="amount">Amount</option>
+                  <option value="date">Date</option>
+                  <option value="category">Category</option>
+                  <option value="id">ID</option>
+                </select>
+                <select id="tx-sort-algo" class="filter-select">
+                  <option value="quick">Quick Sort (O(n log n))</option>
+                  <option value="merge">Merge Sort (O(n log n))</option>
+                  <option value="insertion">Insertion Sort (O(n²))</option>
+                </select>
+                <select id="tx-sort-order" class="filter-select">
+                  <option value="asc">Ascending</option>
+                  <option value="desc">Descending</option>
+                </select>
+                <button type="button" class="btn-action" style="font-weight:600;" onclick="App.applyWorkflowSort()">Apply Sort</button>
+              </div>
+            </div>
+
+            <!-- Live Benchmark Metric Chip -->
+            <div id="tx-sort-metrics-chip" style="display:none; margin-bottom: 16px; padding: 8px 14px; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 8px; font-size: 12px; color: var(--text-secondary);">
+            </div>
+
+            <!-- Data Table -->
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Type</th>
+                    <th>Amount (₹)</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="transactions-table-body">
+                  <!-- Populated dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ========================================================== -->
+        <!-- TAB 3: ADD TRANSACTION -->
+        <!-- ========================================================== -->
+        <section class="tab-pane" id="tab-add">
+          <div class="card" style="max-width: 720px; margin: 0 auto;">
+            <div class="card-header">
+              <h3 class="card-title">Add Income or Expense</h3>
+            </div>
+
+            <form id="add-transaction-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Transaction Type</label>
+                  <select id="tx-type-select" class="form-control">
+                    <option value="EXPENSE">Expense (Debit)</option>
+                    <option value="INCOME">Income (Credit)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Amount (₹)
+                    <button type="button" id="btn-eval-amount" style="background:none; border:none; color:var(--primary); font-size:11px; cursor:pointer; font-weight:600; text-decoration:underline;">
+                      🧮 Calculator Helper
+                    </button>
+                  </label>
+                  <input type="number" id="tx-amount-input" class="form-control" step="0.01" placeholder="₹ 0.00" required>
+                </div>
+
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <label>Description / Item Name</label>
+                  <input type="text" id="tx-desc-input" class="form-control" placeholder="e.g. Swiggy Dinner Order, Grocery Restock" required>
+                </div>
+
+                <div class="form-group">
+                  <label>Category</label>
+                  <select id="tx-category-select" class="form-control">
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Date</label>
+                  <input type="date" id="tx-date-input" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                  <label>Payment Method</label>
+                  <select id="tx-payment-select" class="form-control">
+                    <option value="UPI">UPI (Google Pay, PhonePe, Paytm)</option>
+                    <option value="Bank Transfer">Bank Transfer (IMPS/NEFT)</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="Cash">Cash</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top: 24px; display:flex; justify-content:flex-end; gap:12px;">
+                <button type="button" class="btn-action" onclick="App.switchTab('transactions')">Cancel</button>
+                <button type="submit" class="btn-primary">Add Transaction</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+
+        <!-- ========================================================== -->
+        <!-- TAB 4: BUDGET -->
+        <!-- ========================================================== -->
+        <section class="tab-pane" id="tab-budget">
+          <div class="card">
+            <div class="card-header" style="flex-wrap:wrap; gap:12px;">
+              <div>
+                <h3 class="card-title">Monthly Category Budgets</h3>
+                <p style="font-size:13px; color:var(--text-muted); margin-top:4px;">
+                  Tracks allocated limits vs actual spending and budget utilization.
+                </p>
+              </div>
+              <form id="budget-form" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                <select id="budget-category-select" class="filter-select" style="height:36px;"></select>
+                <input type="number" id="budget-amount-input" class="form-control" style="width:140px; height:36px;" placeholder="Limit (₹)" min="1" step="1" required>
+                <button type="submit" class="btn-primary" style="height:36px; padding:0 14px;">Set Budget</button>
+              </form>
+            </div>
+
+            <div id="budget-cards-container" class="kpi-grid">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="card" style="margin-top:20px; border:none; padding:0;">
+              <h4 style="margin-bottom:14px; font-size:15px;">Budget Utilization Breakdown</h4>
+              <div id="budget-breakdown-container">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Intelligent Greedy Budget Optimization Section -->
+            <div class="card" style="margin-top:30px; background:var(--bg-tertiary); border:1px solid var(--border-color); border-radius:12px; padding:22px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                <div>
+                  <h4 style="font-size:16px; font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:8px;">
+                    <span>⚡</span> Smart Greedy Budget Optimizer
+                  </h4>
+                  <p style="font-size:13px; color:var(--text-muted); margin-top:2px;">
+                    Applies a Greedy algorithm (Value-to-Cost heuristic) to maximize essential utility within your spending limit.
+                  </p>
+                </div>
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <input type="number" id="greedy-budget-input" class="form-control" style="width:160px; height:38px;" placeholder="Custom Limit (₹)">
+                  <button class="btn-primary" onclick="App.runGreedyOptimizer(true)" style="height:38px; display:inline-flex; align-items:center; gap:6px;">
+                    Optimize Budget
+                  </button>
+                </div>
+              </div>
+
+              <!-- Optimization KPI row -->
+              <div class="kpi-grid" id="greedy-kpis" style="margin-bottom:18px;">
+                <div class="kpi-card income" style="padding:14px;">
+                  <span class="kpi-title">Optimized Allocation</span>
+                  <div class="kpi-value" id="greedy-allocated-val" style="font-size:20px;">₹0</div>
+                  <div class="kpi-subtext" id="greedy-allocated-sub">Budget limit: ₹0</div>
+                </div>
+                <div class="kpi-card balance" style="padding:14px;">
+                  <span class="kpi-title">Utility Score</span>
+                  <div class="kpi-value" id="greedy-utility-val" style="font-size:20px;">0</div>
+                  <div class="kpi-subtext">Cumulative priority weight</div>
+                </div>
+                <div class="kpi-card budget" style="padding:14px;">
+                  <span class="kpi-title">Strategy Efficiency</span>
+                  <div class="kpi-value" id="greedy-algo-badge" style="font-size:18px;">O(n log n)</div>
+                  <div class="kpi-subtext">Greedy ratio selection</div>
+                </div>
+              </div>
+
+              <!-- Greedy Decisions Table -->
+              <div style="background:var(--bg-card); border-radius:10px; border:1px solid var(--border-color); overflow:hidden;">
+                <div style="padding:12px 16px; font-size:13px; font-weight:600; color:var(--text-secondary); border-bottom:1px solid var(--border-color); background:var(--bg-secondary);">
+                  Greedy Priority Allocation Results
+                </div>
+                <div class="table-responsive">
+                  <table class="data-table" style="margin:0;">
+                    <thead>
+                      <tr>
+                        <th>Item / Expense</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Priority Rating</th>
+                        <th>Ratio (Utility/₹)</th>
+                        <th>Greedy Decision</th>
+                      </tr>
+                    </thead>
+                    <tbody id="greedy-results-tbody">
+                      <tr>
+                        <td colspan="6" style="text-align:center; color:var(--text-muted); padding:20px;">
+                          Click "Optimize Budget" to run the Greedy Allocation algorithm on your transactions.
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Greedy Cash Denomination Calculator Helper -->
+              <div style="margin-top:20px; padding:16px; background:var(--bg-card); border-radius:10px; border:1px solid var(--border-color);">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+                  <div>
+                    <h5 style="font-size:14px; font-weight:600; color:var(--text-primary);">Greedy Currency Breakdown (Cash Settlement)</h5>
+                    <p style="font-size:12px; color:var(--text-muted);">Calculates optimal minimal currency denominations using greedy coin change.</p>
+                  </div>
+                  <div style="display:flex; gap:8px;">
+                    <input type="number" id="greedy-notes-input" class="form-control" style="width:140px; height:34px;" placeholder="Amount (₹)" value="2850">
+                    <button type="button" class="btn-action" onclick="App.calculateGreedyNotes()" style="height:34px;">Calculate</button>
+                  </div>
+                </div>
+                <div id="greedy-notes-display" style="display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--text-secondary);">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ========================================================== -->
+        <!-- TAB 5: ANALYTICS -->
+        <!-- ========================================================== -->
+        <section class="tab-pane" id="tab-analytics">
+          <div class="kpi-grid">
+            <div class="kpi-card expense">
+              <span class="kpi-title">Highest Expense</span>
+              <div class="kpi-value" id="stat-highest-expense">₹0</div>
+              <div class="kpi-subtext">Peak outgoing payment</div>
+            </div>
+            <div class="kpi-card income">
+              <span class="kpi-title">Lowest Expense</span>
+              <div class="kpi-value" id="stat-lowest-expense">₹0</div>
+              <div class="kpi-subtext">Smallest recorded purchase</div>
+            </div>
+            <div class="kpi-card balance">
+              <span class="kpi-title">Average Expense</span>
+              <div class="kpi-value" id="stat-avg-expense">₹0</div>
+              <div class="kpi-subtext">Mean transaction value</div>
+            </div>
+            <div class="kpi-card budget">
+              <span class="kpi-title">Top Spending Category</span>
+              <div class="kpi-value" style="font-size:18px;" id="stat-max-category">None</div>
+              <div class="kpi-subtext">Dominant expense driver</div>
+            </div>
+          </div>
+
+          <div class="charts-grid">
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Income vs Expenses Analysis</h3>
+              </div>
+              <div class="chart-container">
+                <canvas id="analytics-bar-chart"></canvas>
+              </div>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header">
+                <h3 class="chart-title">Spending Proportions</h3>
+              </div>
+              <div class="chart-container">
+                <canvas id="analytics-doughnut-chart"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Transaction Modal -->
+  <div class="modal-backdrop" id="edit-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit Transaction</h3>
+        <button class="modal-close" onclick="App.closeEditModal()">✕</button>
+      </div>
+
+      <input type="hidden" id="edit-tx-id">
+      <div class="form-grid">
+        <div class="form-group" style="grid-column: 1 / -1;">
+          <label>Description</label>
+          <input type="text" id="edit-desc-input" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label>Amount (₹)</label>
+          <input type="number" id="edit-amount-input" class="form-control" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label>Type</label>
+          <select id="edit-type-select" class="form-control">
+            <option value="EXPENSE">Expense</option>
+            <option value="INCOME">Income</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="edit-category-select" class="form-control"></select>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select id="edit-payment-select" class="form-control">
+            <option value="UPI">UPI</option>
+            <option value="Bank Transfer">Bank Transfer</option>
+            <option value="Credit Card">Credit Card</option>
+            <option value="Debit Card">Debit Card</option>
+            <option value="Cash">Cash</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="edit-date-input" class="form-control" required>
+        </div>
+      </div>
+
+      <div style="margin-top:20px; display:flex; justify-content:flex-end; gap:10px;">
+        <button class="btn-action" onclick="App.closeEditModal()">Cancel</button>
+        <button class="btn-primary" onclick="App.handleSaveEdit()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="src/main/resources/static/js/local-api.js"></script>
+  <script src="src/main/resources/static/js/charts.js"></script>
+  <script src="src/main/resources/static/js/app.js"></script>
+</body>
+</html>

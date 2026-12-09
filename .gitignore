@@ -1,0 +1,14 @@
+# Compiled Java artifacts & Maven build output
+bin/
+target/
+*.class
+
+# OS & Editor metadata
+.DS_Store
+.idea/
+.vscode/
+*.iml
+
+# Logs & temporary files
+*.log
+nohup.out
